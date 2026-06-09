@@ -9,6 +9,7 @@ const cookieParser = require('cookie-parser');
 const mongoSanitize = require('mongo-sanitize');
 const connectDB = require('./config/database');
 const { generalLimiter, authLimiter, adminLimiter, orderLimiter } = require('./middleware/rateLimiter');
+const { forgotPassword } = require('./controllers/authController');
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const orderRoutes = require('./routes/orderRoutes');
@@ -50,6 +51,8 @@ app.get('/health', (_req, res) => {
 app.use('/api', generalLimiter);
 
 // ── Routes ────────────────────────────────────────────────────────────────────
+// Forgot-password is exempt from rate limiting
+app.post('/api/auth/forgot-password', forgotPassword);
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api', productRoutes);
 app.use('/api/orders', orderLimiter);
