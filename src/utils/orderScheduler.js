@@ -5,9 +5,9 @@
  * ──────────────────────────────────
  * After an admin confirms an order, it automatically advances:
  *
- *   confirmed  ──(4 h)──▶  processing
- *   processing ──(8 h)──▶  shipped       (12 h total from confirmed)
- *   shipped    ──(12 h)──▶ delivered     (24 h total from confirmed)
+ *   confirmed  ──(24 h)──▶ processing
+ *   processing ──(24 h)──▶ shipped       (2 days total from confirmed)
+ *   shipped    ──(24 h)──▶ delivered     (3 days total from confirmed)
  *
  * The scheduler runs every 15 minutes and uses statusHistory timestamps
  * to decide when to promote an order to the next stage.
@@ -19,9 +19,9 @@ const { sendOrderStatusEmail } = require('./mailer');
 
 // ── Timing config (milliseconds) ────────────────────────────────────────────
 const DELAYS = {
-  confirmed:  4  * 60 * 60 * 1000,   //  4 h → move to processing
-  processing: 8  * 60 * 60 * 1000,   //  8 h → move to shipped
-  shipped:    12 * 60 * 60 * 1000,   // 12 h → move to delivered
+  confirmed:  24 * 60 * 60 * 1000,   // 24 h → move to processing
+  processing: 24 * 60 * 60 * 1000,   // 24 h → move to shipped
+  shipped:    24 * 60 * 60 * 1000,   // 24 h → move to delivered
 };
 
 const NEXT_STATUS = {
